@@ -3,24 +3,123 @@
 :root {
   --background: #F8EEE8;
   --foreground: #FAE3E2;
+  --main: #FF5400;
 }
 
 @theme inline {
+  --color-main: var(--main);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans:  "NeueMontreal-regular", sans-serif;
   --font-mono: var(--font-geist-mono);
+
+  --font-neue-medium: "NeueMontreal-medium", sans-serif;
+
+  --font-nichrome-bold: "NichromeTest-bold", sans-serif;
+  --font-nichrome-dark: "NichromeTest-dark", sans-serif;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #F8EEE8;
     --foreground: #FAE3E2;
+    --main: #FF5400;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "NeueMontreal-regular";
+}
+
+::-webkit-scrollbar {
+  width: 0px;
+}
+
+
+/* NeueMontreal-regular */
+@font-face {
+  font-family: "NeueMontreal-regular";
+  src: url("/fonts/NeueMontreal-Regular.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* NeueMontreal-medium */
+@font-face {
+  font-family: "NeueMontreal-medium";
+  src: url("/fonts/NeueMontreal-Medium.otf") format("opentype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* NichromeTest-bold */
+@font-face {
+  font-family: "NichromeTest-bold";
+  src: url("/fonts/NichromeTest-Bold.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* NichromeTest-dark */
+@font-face {
+  font-family: "NichromeTest-dark";
+  src: url("/fonts/NichromeTest-Dark.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+
+
+@layer components {
+  
+  /* Draw Hover Animation */
+
+  .draw-hover {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .draw-hover__svg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    color: #F04400;
+  }
+
+  .draw-hover__svg path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    stroke-width: 0px;
+
+    transition:
+      stroke-dashoffset 0.357s ease-in-out,
+      stroke-width 0.357s ease-in-out;
+  }
+
+  .draw-hover:hover .draw-hover__svg path,
+  .draw-hover:focus-visible .draw-hover__svg path {
+    stroke-dashoffset: 0;
+    stroke-width: 24px;
+
+    transition-duration: 0.5s;
+  }
+
+  .draw-hover__content {
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .draw-hover__svg path {
+      transition: none;
+    }
+  }
+
 }

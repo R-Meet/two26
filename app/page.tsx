@@ -1,10 +1,9 @@
+import LandingPage from "@/components/landing"
 
-const LandingPage = () => {
+const Landing = () => {
   return (
-    <div className='bg-foreground w-full h-screen'>
-
-    </div>
+    <LandingPage/>
   )
 }
 
-export default LandingPage
+export default Landing
